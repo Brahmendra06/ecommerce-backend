@@ -61,12 +61,13 @@ public class ProductController {
         }
     }
 
+    // 📌 Get all products
     @GetMapping
     public List<Product> getAllProducts() {
         return productRepository.findAll();
     }
 
-    // Fetch products by category
+    // 📌 Fetch products by category
     @GetMapping("/{category}")
     public List<Product> getProductsByCategory(@PathVariable String category) {
         return productRepository.findByCategory(category);
@@ -89,5 +90,24 @@ public class ProductController {
         } catch (MalformedURLException e) {
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(null);
         }
+    }
+
+    // 📌 Delete product by ID
+    @DeleteMapping("/{id}")
+    public ResponseEntity<String> deleteProduct(@PathVariable Long id) {
+        if (productRepository.existsById(id)) {
+            productRepository.deleteById(id);
+            return ResponseEntity.ok("Product with ID " + id + " deleted successfully!");
+        } else {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND)
+                    .body("Product not found with ID " + id);
+        }
+    }
+
+    // 📌 Delete all products
+    @DeleteMapping
+    public ResponseEntity<String> deleteAllProducts() {
+        productRepository.deleteAll();
+        return ResponseEntity.ok("All products deleted successfully!");
     }
 }
